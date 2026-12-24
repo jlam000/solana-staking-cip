@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent
 SCRIPTS = [
     "scripts/03_build_panel.py",
     "scripts/04_econometrics.py",
+    "scripts/08_deepen_journal_analysis.py",
     "scripts/05_make_figures.py",
     "scripts/06_export_paper.py",
 ]

@@ -143,4 +143,58 @@ ax2.set_ylabel("BNSOL/SOL Excess Return (bps)")
 plt.tight_layout()
 plt.savefig(os.path.join(FIG_DIR, "fig4_h4_bnsol_peg.png"), bbox_inches="tight")
 plt.close()
-print("Saved 4 figures to", FIG_DIR)
+
+# ==============================================================================
+# Figure 5: 1h Oct 10 Cascade Anatomy & Cumulative Cash-and-Carry Backtest
+# ==============================================================================
+eq_path = os.path.join(PROC_DIR, "carry_equity_curves.csv")
+bns_1h_path = os.path.join(ROOT, "data", "raw", "binance_spot_bnsolsol_1h.csv")
+if os.path.exists(eq_path) and os.path.exists(bns_1h_path):
+    eq = pd.read_csv(eq_path, index_col=0, parse_dates=True)
+    b1h = pd.read_csv(bns_1h_path)
+    b1h["ts"] = pd.to_datetime(b1h["timestamp"], utc=True)
+    b1h = b1h.set_index("ts").loc["2025-10-10 18:00:00+00:00":"2025-10-11 08:00:00+00:00"].copy()
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+
+    # Panel A: Oct 10-11 1h BNSOL/SOL close & intraday low vs pre-crash peg
+    ax1.plot(b1h.index, b1h["close"], marker="o", ms=3.5, lw=1.5, color="#1f77b4", label="1h Close (BNSOL/SOL)")
+    ax1.plot(b1h.index, b1h["low"], marker="v", ms=3.5, lw=1.0, ls="--", color="#d62728", alpha=0.8, label="1h Intraday Low Wick")
+    ax1.axhline(1.0746, color="#2ca02c", lw=1.0, ls=":", label="Pre-Crash 24h Peg (1.0746)")
+    ax1.annotate("21:00 UTC Close: 0.820\n(Wick Low: 0.129)",
+                 xy=(pd.Timestamp("2025-10-10 21:00:00+00:00"), 0.820),
+                 xytext=(pd.Timestamp("2025-10-10 22:30:00+00:00"), 0.56),
+                 arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.9), fontsize=8, color="#1f77b4")
+    ax1.text(0.45, 0.22, "AR(1) Re-Peg Half-Life:\n0.85h full | 0.82h stress",
+             transform=ax1.transAxes, fontsize=7.8,
+             bbox=dict(boxstyle="round,pad=0.3", facecolor="#f8f9fa", edgecolor="#cccccc"))
+    ax1.set_ylim(0.05, 1.15)
+    ax1.set_title("Panel A: Oct 10, 2025 BNSOL/SOL 1h Flash Dislocation")
+    ax1.set_ylabel("BNSOL / SOL Exchange Rate")
+    ax1.xaxis.set_major_locator(mdates.HourLocator(interval=3))
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%d %H:%M"))
+    ax1.legend(frameon=False, loc="lower right", fontsize=7.8)
+
+    # Panel B: Cumulative Staked vs Unstaked Cash-and-Carry Equity (635d)
+    cols_plot = [
+        ("JitoSOL + Short COIN-M Perp (25% Margin Haircut)", "JitoSOL + COIN-M (25% Haircut, 7.15% CAGR)", "#2ca02c", "-"),
+        ("JitoSOL + Short USDT Perp (25% Margin Haircut)", "JitoSOL + USDT (25% Haircut, 5.73% CAGR)", "#1f77b4", "-"),
+        ("Unstaked Spot + Short COIN-M Perp (0% Haircut)", "Unstaked + COIN-M (0% Haircut, 2.01% CAGR)", "#ff7f0e", "--"),
+        ("Unstaked Spot + Short USDT Perp (0% Haircut)", "Unstaked + USDT (0% Haircut, 0.22% CAGR)", "#d62728", ":"),
+    ]
+    for col, lbl, clr, ls in cols_plot:
+        if col in eq.columns:
+            ax2.plot(eq.index, (eq[col] - 1.0) * 100.0, lw=1.4, ls=ls, color=clr, label=lbl)
+    ax2.axhline(0, color="black", lw=0.6, ls=":")
+    ax2.set_title("Panel B: Cumulative Cash-and-Carry Return (635d, Net)")
+    ax2.set_ylabel("Cumulative Net Return (%)")
+    ax2.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+    ax2.legend(frameon=False, loc="upper left", fontsize=7.3)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIG_DIR, "fig5_deepened_dtv_cascade_carry.png"), bbox_inches="tight")
+    plt.close()
+    print("Saved 5 figures to", FIG_DIR)
+else:
+    print("Saved 4 figures to", FIG_DIR)

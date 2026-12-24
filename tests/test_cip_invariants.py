@@ -34,3 +34,35 @@ def test_oct10_bnsol_cascade_dislocation():
     oct11 = df.loc["2025-10-11"]
     assert oct10["bnsol_excess_ret_bps"] < -200.0
     assert oct11["bnsol_excess_ret_bps"] > 100.0
+
+
+def test_extended_multiyear_and_quarterly_panel():
+    proc = ROOT / "data" / "processed"
+    my = pd.read_csv(proc / "table_multiyear_cip.csv")
+    exp = my[my["regime"].str.contains("635")].iloc[0]
+    assert int(exp["n_days"]) == 635
+    assert float(exp["unstaked_gap_pct"]) < -3.0
+
+    qp = pd.read_csv(proc / "table_quarterly_panel.csv")
+    fe = qp[qp["contract"].str.contains("Pooled")].iloc[0]
+    assert int(fe["n_days"]) >= 615
+    assert float(fe["save_beta"]) > 0.90 and float(fe["jito_beta"]) < -0.90
+
+
+def test_dtv_band_cascade_and_backtest():
+    proc = ROOT / "data" / "processed"
+    dtv = pd.read_csv(proc / "table_dtv_band.csv")
+    q0 = dtv[(dtv["instrument"].str.contains("Quarterly")) & (dtv["friction_kappa_pct"] == 0.0)].iloc[0]
+    p0 = dtv[(dtv["instrument"].str.contains("Perp")) & (dtv["friction_kappa_pct"] == 0.0)].iloc[0]
+    assert float(q0["inside_band_pct"]) > 85.0
+    assert float(q0["inside_band_pct"]) > float(p0["inside_band_pct"])
+
+    casc = pd.read_csv(proc / "table_1h_cascade.csv")
+    assert float(casc.iloc[0]["half_life_hours"]) < 1.2
+
+    bt = pd.read_csv(proc / "table_carry_backtest.csv")
+    u = bt[bt["strategy"] == "Unstaked Spot + Short USDT Perp (0% Haircut)"].iloc[0]
+    s = bt[bt["strategy"] == "JitoSOL + Short USDT Perp (25% Margin Haircut)"].iloc[0]
+    assert float(s["cagr_pct"]) > float(u["cagr_pct"]) + 4.0
+    assert float(s["excess_sharpe"]) > 2.5
+

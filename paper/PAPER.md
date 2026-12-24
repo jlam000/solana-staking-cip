@@ -8,7 +8,7 @@ December 2026 · *SSRN Working Paper*
 
 ## Abstract
 
-In traditional foreign exchange markets, Covered Interest Rate Parity (CIP) implies that the forward premium equals the nominal interest-rate differential between the quote and base currencies. On Proof-of-Stake (PoS) blockchains, the native token (`SOL`) pays a continuous validator staking and Maximal Extractable Value (MEV) yield that acts as the base-currency interest rate. Using a multi-year daily panel spanning up to $1{,}000$ days (`2024`–`2026`), we test whether Solana perpetual funding rates, dated quarterly futures basis, on-chain lending rates, and liquid staking token (LST) exchange rates obey staking-adjusted CIP. First (**H1**), over $N = 501$ overlapping days (`2025-08-07` to `2026-12-20`), naive unstaked CIP fails decisively: Binance `SOLUSDT` perpetual funding averages $-0.10\%$ p.a., sitting **$-3.97\%$ p.a.** below on-chain USD lending (`Save USDC`, $3.87\%$, $t = -6.16$, $p = 1.52 \times 10^{-9}$) and **$-3.88\%$ p.a.** below the 3-month US Treasury bill (`^IRX`, $3.78\%$, $p = 2.95 \times 10^{-9}$). Subtracting `JitoSOL` staking-plus-MEV yield ($5.64\%$ p.a.) shifts theoretical parity to $-1.77\%$ p.a., explaining the majority of the structural downward wedge. In Newey-West HAC regressions ($R^2 = 0.1163$), `SOLUSDT` funding exhibits one-for-one pass-through from `Save USDC` ($\beta = +1.0584$, $p = 0.0070$) and a negative staking-yield slope ($\beta_{\text{Jito}} = -2.9161$, $p = 0.0535$), whereas the `COIN-M` minus `USDT` funding spread shows no significant yield sensitivity ($R^2 = 0.0066$). Second (**H2**), dated quarterly `COIN-M` SOL futures provide the sharpest CIP test: `SOLUSD_270326` ($N = 87$ days, $R^2 = 0.4122$) and `SOLUSD_261225` ($N = 176$ days, $R^2 = 0.2165$) exhibit near-unit positive pass-through from `Save USDC` ($\beta = +0.9723$, $p = 0.0007$; $\beta = +0.8480$, $p = 0.0001$) and significant negative pass-through from `JitoSOL` yield ($\beta = -1.8557$, $p = 0.0213$ on `Dec26`), though dated basis does not cointegrate with daily perpetual funding ($p > 0.69$). Third (**H3**), over $N = 635$ days, `JitoSOL` maintains a stationary **$+0.97\%$ p.a.** premium over `Kamino SOL` lending ($t = 10.27$, $p = 5.64 \times 10^{-23}$, positive on $82.2\%$ of days), while `Save USDC` converges to parity with 3-month US T-bills (mean spread $-0.05\%$ p.a., $p = 0.4645$). Fourth (**H4**), across $N = 663$ days, `BNSOL/SOL` secondary-market excess returns average $+0.02\text{ bps/day}$ ($p = 0.9709$) in calm markets, but suffered a **$-228.5\text{ bps}$** dislocation during the October 10, 2025 liquidation cascade (`SOL` $-15.91\%$) before recovering $+222.7\text{ bps}$ over the subsequent 72 hours.
+In traditional foreign exchange markets, Covered Interest Rate Parity (CIP) implies that the forward premium equals the nominal interest-rate differential between the quote and base currencies. On Proof-of-Stake (PoS) blockchains, the native token (`SOL`) pays a continuous validator staking and Maximal Extractable Value (MEV) yield that acts as the base-currency interest rate. Using an expanded **$1{,}000$-day multi-year panel (`2024-03` to `2026-12`)**, **$615$ contract-days** across **four consecutive quarterly futures cycles** (`SOLUSD_260626` through `SOLUSD_270326`), **$15{,}913$ hourly Binance spot bars**, and **$3{,}075$ paginated 8-hour funding observations**, we test whether Solana derivatives obey staking-adjusted CIP and Du–Tepper–Verdelhan (2018) no-arbitrage bounds. First (**H1**), while `SOLUSDT` perpetual funding matched on-chain `Save USDC` (`+9.42%` vs. `+10.03%`, $p = 0.242$) during the 2024 speculative carry regime ($n = 281$ days), expansion to the full staking sample (**$N = 635$ days**, `2025-03` to `2026-12`) reveals a decisive **$-3.60\%$ p.a.** unstaked CIP failure (`+0.22%` vs. `+3.82%`, $t = -6.84, p = 1.83 \times 10^{-11}$; $N = 501$ baseline: $-3.97\%$ p.a.). Second (**H2**), pooling **all four quarterly cycles ($N = 615$ contract-days, $\text{DTE} \ge 7$)** with contract fixed effects yields near-exact **theoretical unit CIP pass-through**: **$+0.9799$ on `Save USDC` ($p = 5.35 \times 10^{-20}$)** and **$-1.0677$ on `JitoSOL` staking yield ($p = 0.0029$, $R^2 = 0.4989$)**. Formally testing Du–Tepper–Verdelhan (2018) bounds $[r_{\text{USD}} - r_{\text{Jito}} - \kappa,\; r_{\text{USD}} + \kappa]$, **$88.8\%$** of dated quarterly observations lie inside the frictionless band (`95.8%` at $\kappa = 1\%$, `98.9%` at $\kappa = 3\%$) vs. only **$32.3\%$** for perpetual funding, while residual CIP wedges widen with LST aggregate TVL ($\beta = +1.158, t = +2.51, p = 0.0122$). Third (**H3**), `JitoSOL` maintains a $+0.97\%$ p.a. liquidity convenience premium over `Kamino SOL` ($p = 5.64 \times 10^{-23}$), while `2026` DeFi lending (`N = 280`) splits between legacy `Save USDC` (trading $-0.82\%$ below US 3M T-bills) and newer `Jupiter Lend USDC` ($+0.75\%$ above T-bills, $+1.58\%$ above Save, $t = 20.77$). Fourth (**H4**), `15,913` hourly `BNSOLSOL` bars uncover that October 10, 2025's `-228.5 bps` daily close masked an intraday **`21:00 UTC` `-2,369 bps` (`-23.7%`) hourly close and `-8,803 bps` (`0.1286`) flash wick**, which mean-reverted with a **$0.85$-hour (`~51`-minute) AR(1) half-life**. Finally, an out-of-sample cash-and-carry backtest proves that **unstaked spot carry loses money vs. T-bills** (`+0.22%` CAGR, `-5.28` Excess Sharpe on perps; `-0.55%` on 2026 rolling quarterlies), whereas **`JitoSOL` staking transforms carry into `+5.73%–+7.15%` CAGR** (at `25%` CEX margin haircut, `+3.29` to `+4.73` Excess Sharpe), culminating in `+4.37%` CAGR, **`+5.45` Excess Sharpe (`98.1%` win days, `-0.03%` MaxDD)** on `2026` rolling quarterly futures.
 
 **JEL Classification:** G12, G13, G15  
 **Keywords:** Covered Interest Rate Parity, Solana, liquid staking, Jito MEV, perpetual futures, dated futures basis, BNSOL  
@@ -78,81 +78,105 @@ All series were collected on `2026-12-20` from unauthenticated public REST endpo
 
 ## 4. Empirical Results
 
-### 4.1 H1: Unstaked CIP Fails; Staking-Adjusted CIP Explains Negative SOL Perp Carry
+### 4.1 H1: Multi-Year Regime Shift (2024 vs. 2025–2026) and Expanded 635-Day CIP Test
 
-Over the $N = 501$ overlapping daily sample (`2025-08-07` to `2026-12-20`), Binance `SOLUSDT` funding averages **$-0.10\%$ p.a.** (median $+1.79\%$), `SOLUSD_PERP` averages **$+1.98\%$ p.a.** (median $+4.03\%$), and Bybit `SOLUSDT` averages **$+0.18\%$ p.a.** Over the exact same window, `Save USDC` averages $+3.87\%$ p.a., `^IRX` averages $+3.78\%$ p.a., and `JitoSOL` averages $+5.64\%$ p.a., yielding a staking-adjusted CIP parity of **$-1.77\%$ p.a.** (`Save - Jito`) or **$-1.86\%$ p.a.** (`IRX - Jito`).
+Over the baseline $N = 501$ overlapping sample (`2025-08-07` to `2026-12-20`), Binance `SOLUSDT` funding averages **$-0.10\%$ p.a.** (median $+1.79\%$), sitting **$-3.97\%$ p.a.** below `Save USDC` ($p = 1.52 \times 10^{-9}$) and **$-3.88\%$ p.a.** below `^IRX`, while `save_usdc_apy` passes through one-for-one ($\beta = +1.0584, p = 0.0070$) and `jitosol_apy` enters negatively ($\beta = -2.9161, p = 0.0535$). Paginating Binance perpetual funding back to `2024-03` (`3,075` 8-hour observations across `1,000` days) and matching against our 5-year US T-bill strip exposes the exact structural break driven by LST collateral adoption (Table 2a):
 
-Table 2 reports the CIP gap tests and Newey-West HAC regressions (`maxlags = 7`).
+- **2024 High-Carry Regime (`2024-03-26` to `2024-12-31`, $n = 281$ days):** Before widespread institutional LST collateralization, Binance `SOLUSDT` perpetual funding averaged **$+9.42\%$ p.a.** and `SOLUSD_PERP` averaged **$+10.98\%$ p.a.**, matching `Save USDC` (`+10.03%`) with an insignificant unstaked CIP gap of **$-0.62\%$ p.a.** ($t = -1.17, p = 0.2420$).
+- **Expanded Staking Regime (`2025-03-26` to `2026-12-20`, $N = 635$ days):** Expanding H1 by `+134` days to cover the entire `JitoSOL` sample, `SOLUSDT` funding drops to **$+0.22\%$ p.a.** against `Save USDC` (`+3.82%`) and `JitoSOL` (`+6.07%`), producing an unstaked CIP failure of **$-3.60\%$ p.a.** ($t = -6.84, p = 1.83 \times 10^{-11}$), and $+2.47\%$ p.a. relative to the raw staking parity floor (`-2.25%`). Across all $1{,}000$ days (`2024–2026`), unstaked CIP fails by $-2.95\%$ p.a. ($t = -7.88, p = 8.61 \times 10^{-15}$), while `jitosol_apy` lowers `COIN-M` perpetual funding ($\beta = -1.0964, p = 0.0408$) and 30-day momentum pushes `SOLUSDT` carry higher ($\beta = +0.1482, p = 3.19 \times 10^{-8}$).
 
-| Test / Dependent Variable ($N = 501$ Days) | Regressor / Benchmark | Estimate | HAC SE | $t$-stat | $p$-value | $R^2$ |
-|---|---|---|---|---|---|---|
-| Unstaked CIP Gap (`BN_USDT - Save_USDC`) | Mean Gap | **$-3.97\%$ p.a.** | $0.64\%$ | $-6.16$ | $1.52 \times 10^{-9}$ | — |
-| Unstaked CIP Gap (`BN_USDT - IRX`) | Mean Gap | **$-3.88\%$ p.a.** | $0.64\%$ | $-6.04$ | $2.95 \times 10^{-9}$ | — |
-| Staked CIP Gap (`BN_USDT - [Save - Jito]`) | Mean Gap | $+1.67\%$ p.a. | $0.64\%$ | $+2.61$ | $0.0094$ | — |
-| **HAC OLS:** Binance `SOLUSDT` Funding | `jitosol_apy` | $-2.9161$ | $1.5103$ | $-1.93$ | $0.0535$ | $0.1163$ |
-| **HAC OLS:** Binance `SOLUSDT` Funding | `save_usdc_apy` | **$+1.0584$** | $0.3924$ | $+2.70$ | $0.0070$ | $0.1163$ |
-| **HAC OLS:** Binance `SOLUSDT` Funding | `sol_ret_30d` | $+0.1327$ | $0.0304$ | $+4.37$ | $< 0.0001$ | $0.1163$ |
-| **HAC OLS:** Binance `SOLUSD_PERP` Funding | `jitosol_apy` | $-2.1447$ | $1.5531$ | $-1.38$ | $0.1673$ | $0.0744$ |
-| **HAC OLS:** Binance `SOLUSD_PERP` Funding | `save_usdc_apy` | $+0.8099$ | $0.4031$ | $+2.01$ | $0.0445$ | $0.0744$ |
-| **HAC OLS:** `COIN-M minus USDT` Spread | `jitosol_apy` | $+0.7714$ | $0.4890$ | $+1.58$ | $0.1147$ | $0.0066$ |
+| Sample / Test | $N$ | Estimate / Mean Gap | HAC SE / $t$ | $p$-value | $R^2$ |
+|---|---:|---|---|---|---|
+| **2024 Regime (`Mar–Dec 2024`):** `BN_USDT - Save_USDC` | 281 | $-0.62\%$ p.a. | $t = -1.17$ | $0.2420$ | — |
+| **Expanded Staking (`Mar 2025–Dec 2026`):** `BN_USDT - Save_USDC` | **635** | **$-3.60\%$ p.a.** | $t = -6.84$ | $1.83 \times 10^{-11}$ | — |
+| **Full 1,000d Window (`Mar 2024–Dec 2026`):** `BN_USDT - Save_USDC` | **1,000** | **$-2.95\%$ p.a.** | $t = -7.88$ | $8.61 \times 10^{-15}$ | — |
+| **Baseline (`N = 501`):** `BN_USDT` on `Save USDC` / `JitoSOL` | 501 | $+1.0584$ / $-2.9161$ | $0.3924$ / $1.5103$ | $0.0070$ / $0.0535$ | $0.1163$ |
+| **Baseline (`N = 501`):** `COIN-M minus USDT` Spread on `JitoSOL` | 501 | $+0.7714$ | $0.4890$ | $0.1147$ | $0.0066$ |
 
 Three results stand out (Figure 1):
-1. **Unstaked CIP is overwhelmingly rejected** ($-3.97\%$ p.a. below `Save USDC`, $p = 1.52 \times 10^{-9}$), whereas staking-adjusted parity ($-1.77\%$ p.a.) sits within $+1.67\%$ p.a. of `SOLUSDT` funding—consistent with marginal unstaking and collateral frictions.
+1. **Unstaked CIP breaks decisively once PoS LST yields anchor institutional basis:** In 2024's retail-led bull market unstaked CIP held (`-0.62%`, $p = 0.24$), whereas over `2025–2026` staking arbitrage compressed perpetual carry $3.60\%$–$3.97\%$ below USD benchmarks ($p < 2 \times 10^{-11}$).
 2. **One-for-one USD rate pass-through:** `save_usdc_apy` enters with $\beta = +1.0584$ ($p = 0.0070$) on `SOLUSDT`, while `jitosol_apy` enters negatively ($\beta = -2.9161$, $p = 0.0535$).
 3. **Null COIN-M vs. USDT spread:** Although `SOLUSD_PERP` averages $+2.08\%$ p.a. above `SOLUSDT`, none of the yield or volatility variables significantly explain daily variations in the `COIN-M minus USDT` spread ($R^2 = 0.0066$).
 
 ![Figure 1: Perpetual Carry vs. Unstaked & Staking-Adjusted CIP Benchmarks](../figures/fig1_h1_cip_wedge.png)
 
-### 4.2 H2: Dated Quarterly Futures Provide Direct CIP Pass-Through Without Daily Perp Cointegration
+### 4.2 H2: Four-Cycle Quarterly Panel (`N = 615`) and Du–Tepper–Verdelhan (2018) Bounds
 
-Dated `COIN-M` quarterly futures strip out short-term 8-hour perpetual leverage squeezes, revealing clean CIP economics (Table 3 and Figure 2).
+Extending dated `COIN-M` quarterly futures across **all four consecutive 2026 expiry cycles (`SOLUSD_260626`, `SOLUSD_260925`, `SOLUSD_261225`, `SOLUSD_270326`, filtered $\text{DTE} \ge 7$)** yields **$N = 615$ contract-days** of term-structure CIP evidence (Table 3 and Figure 2):
 
-| Contract ($\text{DTE} \ge 7$) | $N$ | Mean Basis | `jitosol_apy` $\beta$ ($p$) | `save_usdc_apy` $\beta$ ($p$) | `sol_ret_30d` $\beta$ ($p$) | $R^2$ | EG Coint $p$ |
-|---|---|---|---|---|---|---|---|
-| `SOLUSD_261225` (7–182d) | 176 | $+1.13\%$ p.a. | **$-1.8557$** ($0.0213$) | **$+0.8480$** ($0.0001$) | $+0.0302$ ($0.0015$) | $0.2165$ | $0.6979$ |
-| `SOLUSD_270326` (96–182d) | 87 | $+1.34\%$ p.a. | $-1.8158$ ($0.0917$) | **$+0.9723$** ($0.0007$) | $+0.0470$ ($0.0002$) | **$0.4122$** | $0.9909$ |
+| Contract Cycle ($\text{DTE} \ge 7$) | $N$ | Mean Basis | `jitosol_apy` $\beta$ ($p$) | `save_usdc_apy` $\beta$ ($p$) | `sol_ret_30d` $\beta$ ($p$) | $R^2$ |
+|---|---:|---|---|---|---|---|
+| `SOLUSD_260626` (Jun 2026) | 176 | $-1.52\%$ p.a. | $+1.2648$ ($0.1934$) | **$+0.8636$** ($8.99 \times 10^{-6}$) | $+0.0371$ | $0.3534$ |
+| `SOLUSD_260925` (Sep 2026) | 176 | $+0.11\%$ p.a. | **$-1.8796$** ($2.02 \times 10^{-11}$) | **$+1.2421$** ($0.0003$) | $+0.0205$ | **$0.5898$** |
+| `SOLUSD_261225` (Dec 2026) | 176 | $+1.13\%$ p.a. | **$-1.8557$** ($0.0213$) | **$+0.8480$** ($0.0001$) | $+0.0302$ | $0.2165$ |
+| `SOLUSD_270326` (Mar 2027) | 87 | $+1.34\%$ p.a. | $-1.8158$ ($0.0917$) | **$+0.9723$** ($0.0007$) | $+0.0470$ | $0.4122$ |
+| **Pooled 4-Cycle Panel (Contract FE)** | **615** | **$+0.11\%$ p.a.** | **$-1.0677$ ($0.0029$)** | **$+0.9799$ ($5.35 \times 10^{-20}$)** | **$+0.0341$** | **$0.4989$** |
 
-Two clear findings emerge:
-1. **Strong CIP pass-through in dated basis:** Over 87 days on `SOLUSD_270326`, CIP yields plus 30-day momentum explain **$41.22\%$** of dated basis variance, with `save_usdc_apy` showing near-exact unit pass-through ($\beta = +0.9723$, $p = 0.0007$). On `SOLUSD_261225` ($N = 176$), `jitosol_apy` enters significantly negatively ($\beta = -1.8557$, HAC SE $= 0.8060$, $p = 0.0213$).
-2. **Clean rejection of daily perp cointegration:** Neither quarterly contract cointegrates with daily `SOLUSD_PERP` funding (Engle-Granger $p = 0.6979$ and $0.9909$; correlations $-0.090$ and $-0.011$), showing that dated quarterly futures lock in multi-month CIP carry while daily perpetual funding is dominated by high-frequency funding spikes (`-353%` min).
+Two major conclusions stand out:
+1. **Exact theoretical $(+1, -1)$ CIP slopes across four cycles:** Pooling all `615` contract-days with contract fixed effects yields **$+0.9799$ pass-through from `Save USDC` ($p = 5.35 \times 10^{-20}$)** and **$-1.0677$ pass-through from `JitoSOL` staking yield ($p = 0.0029$, $R^2 = 0.4989$)**—indistinguishable from textbook $(+1, -1)$ staking-adjusted parity—without daily perp cointegration (`EG p = 0.698, 0.991`).
+2. **Du–Tepper–Verdelhan (2018) asymmetric no-arbitrage bands and LST TVL wedges:** Evaluating $[r_{\text{USD}} - r_{\text{Jito}} - \kappa,\; r_{\text{USD}} + \kappa]$ (Table 3b), **$88.8\%$** of dated quarterly observations stay strictly inside the zero-friction band ($\kappa = 0\%$), rising to **$95.8\%$** ($\kappa = 1\%$) and **$98.9\%$** ($\kappa = 3\%$), compared with only **$32.3\%$** for Binance `SOLUSDT` perpetuals (`59.7%` at $\kappa = 3\%$). Furthermore, regressing `|Quarterly Basis - Staked CIP|` on aggregate LST TVL (`ln_lst_tvl`, `TVL_7d_flow`, `sol_rv_7d`, `dte`) shows a positive TVL level coefficient ($\beta_{\text{TVL}} = +1.1578, t = +2.51, p = 0.0122$).
+
+| Instrument & Friction Band $\kappa$ | $N$ | Inside Band | Below Staked Floor | Above Unstaked Ceiling |
+|---|---:|---|---|---|
+| **Quarterly Basis (4 Cycles Stacked, $\kappa = 0\%$)** | 615 | **$88.8\%$** | $6.7\%$ | $4.6\%$ |
+| **Quarterly Basis ($\kappa = 1\%$ / $\kappa = 2\%$ / $\kappa = 3\%$)** | 615 | **$95.8\%$ / $98.4\%$ / $98.9\%$** | $3.1\%$ / $1.3\%$ / $1.0\%$ | $1.1\%$ / $0.3\%$ / $0.2\%$ |
+| **Binance `SOLUSDT` Perp ($\kappa = 0\%$ / $\kappa = 2\%$ / $\kappa = 3\%$)** | 635 | $32.3\%$ / $52.3\%$ / $59.7\%$ | $30.1\%$ / $21.3\%$ / $18.4\%$ | $37.6\%$ / $26.5\%$ / $21.9\%$ |
 
 ![Figure 2: Dated Quarterly Futures Basis vs. Staked CIP](../figures/fig2_h2_dated_basis.png)
 
-### 4.3 H3: On-Chain Lending Equilibrium (`JitoSOL` Premium vs. T-Bill Parity)
+### 4.3 H3: Multi-Protocol Lending Segmentation (`JitoSOL` vs. `Save` vs. `Jupiter Lend`)
 
-Across $N = 635$ days (`2025-03-26` to `2026-12-20`, Figure 3):
-- **Staking over native SOL lending:** `JitoSOL` exceeds `Kamino SOL` lending by a mean of **$+0.97\%$ p.a.** (std $2.38\%$, $t = 10.27$, $p = 5.64 \times 10^{-23}$), positive on **$82.2\%$ of days** and stationary (ADF $= -6.485$, $p = 1.27 \times 10^{-8}$). That $\approx 1\%$ gap reflects the liquidity convenience yield of instant-withdrawal lending vs. validator epoch unstaking and smart-contract risk.
-- **Null DeFi USD spread over US T-bills:** Contrary to H3's expectation of a persistent positive DeFi USD spread, `Save USDC` averages **$-0.05\%$ p.a.** relative to the 3-month US T-bill (`^IRX`, $t = -0.73$, $p = 0.4645$; non-stationary ADF $= -2.118$, $p = 0.2373$), with insignificant sensitivity to 30-day SOL volatility ($\beta = +0.0161$, $p = 0.1021$) and returns ($\beta = -0.0120$, $p = 0.0938$). Over 2025–2026, legacy Solana USDC lending yields converged essentially to US Treasury yields.
+Across $N = 635$ days (`2025-03-26` to `2026-12-20`, Figure 3), `JitoSOL` exceeds `Kamino SOL` lending by **$+0.97\%$ p.a.** ($t = 10.27, p = 5.64 \times 10^{-23}$, positive on **$82.2\%$ of days**, ADF $= -6.485$), while `Save USDC` averages $-0.05\%$ p.a. relative to `^IRX` ($p = 0.4645$). However, examining the `2026` launch of **`Jupiter Lend USDC` ($N = 280$ overlapping days, `2026-02-27` to `2026-12-20`)** exposes clear protocol segmentation: legacy `Save USDC` actually slipped **$-0.82\%$ p.a. below US T-bills** ($t = -18.33, p = 8.73 \times 10^{-50}$), whereas **`Jupiter Lend USDC` sustained a $+0.75\%$ p.a. premium above `^IRX`** ($t = +11.98, p = 5.92 \times 10^{-27}$) and **$+1.58\%$ p.a. above `Save USDC`** ($t = +20.77, p = 1.41 \times 10^{-58}$).
 
 ![Figure 3: Solana Staking vs. Lending and US 3M T-Bill Equilibrium](../figures/fig3_h3_lending_equilibrium.png)
 
-### 4.4 H4: `BNSOL/SOL` Peg Parity and the October 10, 2025 Liquidation Cascade
+### 4.4 H4: 1-Hour Intraday `BNSOL/SOL` Dislocation Anatomy & `Oct 10` Flash Crash
 
-Over $N = 663$ days (`2025-02-26` to `2026-12-20`, Figure 4), daily secondary-market excess returns on Binance Spot `BNSOLSOL` over accrued `BNSOL` yield average **$+0.02\text{ bps/day}$** (std $12.47\text{ bps}$, $t = 0.04$, $p = 0.9709$), confirming strict long-run peg efficiency.
+Over $N = 663$ days (`2025-02-26` to `2026-12-20`, Figure 4), daily secondary-market excess returns on `BNSOLSOL` average $+0.02\text{ bps/day}$ ($p = 0.9709$), while daily sell-offs (`SOL <= -5%`, $n = 47$) drop excess return to $-5.65\text{ bps/day}$, highlighted by October 10, 2025's `-228.5 bps` daily close discount (`SOL` $-15.91\%$).
 
-However, during tail sell-offs (`SOL` daily return $\le -5\%$, $n = 47$ days), mean excess return drops to **$-5.65\text{ bps/day}$** (vs. $+0.45\text{ bps/day}$ on calm days). Most strikingly, during the **October 10, 2025 market cascade**, `SOL` plunged $-15.91\%$ (`$220.93` $\to$ `$188.43`) and `BNSOL/SOL` de-pegged by **$-228.5\text{ bps}$** (`1.0736` $\to$ `1.0495`)—before rebounding $+140.4\text{ bps}$ on October 11 (`1.0645`), $+67.8\text{ bps}$ on October 12 (`1.0719`), and returning to `1.0736` on October 13 (Table 4). Across the full 663-day sample, HC3 OLS confirms `sol_rv_7d` positively predicts excess return ($\beta = +0.0468$, $p = 0.0030$, capturing post-crash rebound dynamics), whereas linear downside-return slope (`neg_ret_pct`: $\beta = +1.3913$, $p = 0.1493$) and 1-day AR(1) ($\phi = -0.2814$, $p = 0.4704$) are not statistically significant at the 5% level due to the episodic nature of extreme cascades.
+Collecting **all $15{,}913$ hourly Binance `BNSOLSOL` and `SOLUSDT` bars** across `2025-02-26..2026-12-21` uncovers far more violent intraday liquidity fragility hidden inside daily closes (Table 4 and Figure 5, Panel A):
+- **Intraday `21:00 UTC` collapse:** During `2025-10-10 21:00 UTC`, `BNSOL/SOL` closed the hour at **`0.8200`** (`-2,369 bps` / `-23.7%` below its causal 24h median peg of `1.0746`) and wicked down to **`0.1286` (`-8,803 bps`)** across `48,607 BNSOL` traded volume before surging to `71,896 BNSOL` at `22:00 UTC` (`close = 0.9580`) and recovering to `1.0495` (`-233.6 bps`) by the `23:00 UTC` daily close.
+- **Sub-hour AR(1) mean reversion:** Across all $15{,}888$ valid hours, `BNSOL/SOL` deviations mean-revert at $\lambda = -0.5593$ ($p = 2.01 \times 10^{-98}$), implying a **$0.85$-hour (`~51`-minute) half-life**—virtually identical across dislocated hours ($|dev| > 25\text{ bps}$, $n = 57$: $\lambda = -0.5705, p = 9.6 \times 10^{-7}$, half-life **`0.82 hours`**). Across all `46` sell-off days with matched 1h troughs, the mean intraday hourly-close discount hits `-62.2 bps`.
 
-| Date (UTC) | `SOL` Close ($) | `SOL` 1d Log Return | `BNSOL/SOL` Price | Excess Peg Return (bps) |
-|---|---|---|---|---|
-| `2025-10-09` | $\$220.93$ | $-3.60\%$ | `1.0736` | $-0.5\text{ bps}$ |
-| `2025-10-10` | $\$188.43$ | **$-15.91\%$** | `1.0495` | **$-228.5\text{ bps}$** |
-| `2025-10-11` | $\$177.62$ | $-5.91\%$ | `1.0645` | **$+140.4\text{ bps}$** |
-| `2025-10-12` | $\$197.00$ | $+10.36\%$ | `1.0719` | $+67.8\text{ bps}$ |
-| `2025-10-13` | $\$208.69$ | $+5.76\%$ | `1.0736` | $+14.4\text{ bps}$ |
+| Oct 10–11, 2025 Hourly Timestamp (UTC) | `BNSOL/SOL` Open / Low | `BNSOL/SOL` Close | Volume (`BNSOL`) | Hourly Dev vs. 24h Peg | Wick Dev |
+|---|---|---|---|---|---|
+| `2025-10-10 20:00` | `1.0751` / `1.0750` | `1.0758` | `914` | $+11.2\text{ bps}$ | $+3.7\text{ bps}$ |
+| `2025-10-10 21:00` | `1.0751` / **`0.1286`** | **`0.8200`** | **`48,607`** | **$-2{,}369.3\text{ bps}$** | **$-8{,}803.3\text{ bps}$** |
+| `2025-10-10 22:00` | `0.8200` / `0.7300` | `0.9580` | **`71,896`** | $-1{,}085.1\text{ bps}$ | $-3{,}206.8\text{ bps}$ |
+| `2025-10-10 23:00` | `0.9709` / `0.9600` | `1.0495` | `45,118` | $-233.6\text{ bps}$ | $-1{,}066.4\text{ bps}$ |
+| `2025-10-11 02:00` | `1.0532` / `1.0430` | `1.0594` | `36,717` | $-141.4\text{ bps}$ | $-294.1\text{ bps}$ |
 
 ![Figure 4: Daily BNSOL/SOL Excess Return and October 10 Cascade](../figures/fig4_h4_bnsol_peg.png)
+
+### 4.5 Out-of-Sample Staked vs. Unstaked Cash-and-Carry Backtest (`635` Days & `2026` Quarterly Roll)
+
+To translate staking CIP into realized institutional portfolio performance, we simulate delta-neutral cash-and-carry strategies over the full `635`-day staking sample (`2025-03-26` to `2026-12-20`) and over a rolling 2026 front-quarterly schedule (`Dec 2025`–`Dec 2026`, rolling at $\text{DTE} = 7$ across `Jun26/Sep26/Dec26/Mar27`), charging `10 bps` p.a. perpetual rebalancing drag (`40 bps` p.a. quarterly roll drag) and reserving $h \in \{0\%, 25\%, 50\%\}$ idle USD margin collateral in `Save USDC` (Table 5 and Figure 5, Panel B):
+
+| Strategy (`635` Days `2025–2026` / `360` Days `2026` Roll) | Margin Haircut | Net CAGR | Ann. Vol | Excess Sharpe (`vs ^IRX`) | MaxDD | `PSR(0)` | Win Days |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Unstaked Spot + Short `USDT` Perp** (`635d`) | `0%` | $+0.22\%$ | `0.69%` | **$-5.28$** | `-2.59%` | `0.000` | `60.0%` |
+| **Unstaked Spot + Short `COIN-M` Perp** (`635d`) | `0%` | $+2.01\%$ | `0.86%` | $-2.19$ | `-1.27%` | `0.000` | `70.7%` |
+| **`JitoSOL` + Short `USDT` Perp** (`635d`) | `25%` | **$+5.73\%$** | `0.52%` | **`+3.29`** | `-0.74%` | `0.982` | `87.7%` |
+| **`JitoSOL` + Short `COIN-M` Perp** (`635d`) | `25%` | **$+7.15\%$** | `0.64%` | **`+4.73`** | `-0.90%` | `0.973` | `91.3%` |
+| **`JitoSOL` + Short `COIN-M` Perp** (`635d`) | `50%` | $+6.02\%$ | `0.43%` | $+4.60$ | `-0.58%` | `0.974` | `93.2%` |
+| **2026 Unstaked Rolling Quarterly** (`360d`) | `0%` | **$-0.55\%$** | `0.13%` | **$-33.53$** | `-1.07%` | `0.000` | `41.9%` |
+| **2026 `JitoSOL` Rolling Quarterly** (`360d`) | `25%` | **$+4.37\%$** | **`0.10%`** | **`+5.45`** | **`-0.03%`** | **`1.000`** | **`98.1%`** |
+
+Two practical lessons emerge for crypto prime desks: (i) holding unstaked spot SOL against short perpetuals or dated quarterlies consistently underperforms US Treasury bills (`-2.19` to `-33.53` Excess Sharpe), whereas `JitoSOL` collateral generates $+4.37\%$–$+7.15\%$ net CAGR even with a conservative $25\%$ USDC margin buffer (`PSR = 0.973–1.000`); and (ii) rolling dated quarterly futures cuts carry volatility by two-thirds relative to 2026 perpetuals (`0.10%` vs. `0.33%` vol) and reduces MaxDD to just `-0.03%`.
+
+![Figure 5: Oct 10 1h BNSOL Flash Dislocation and Cash-and-Carry Backtest](../figures/fig5_deepened_dtv_cascade_carry.png)
 
 ---
 
 ## 5. Limitations and Conclusion
 
 ### 5.1 Limitations
-1. **Secondary-market vs. protocol redemption NAV:** While `BNSOL/SOL` tracks daily accrued yield with $+0.02\text{ bps/day}$ mean error, Binance Spot does not expose the raw smart-contract redemption exchange rate per block; extreme dislocations such as October 10 (`-228.5 bps`) reflect CEX orderbook liquidity stress rather than protocol slashing.
-2. **Perpetual funding clamps and regimes:** Centralised perpetual funding rates have asymmetric interest-rate clamps and discrete 8-hour jumps, limiting daily OLS $R^2$ ($0.1163$) compared with clean multi-month dated quarterly futures ($R^2 = 0.4122$).
-3. **Dated futures sample length & bandwidth:** `SOLUSD_270326` covers $87$ days since listing (`2026-09-25`); extending the quarterly basis panel across multiple expiry cycles will sharpen staking-beta precision inside the formal Du, Tepper, & Verdelhan (2018) no-arbitrage bandwidth $[r_{\text{USD}, t} - r_{\text{stake}, t} - \text{unstaking\_friction},\; r_{\text{USD}, t}]$.
+1. **Secondary-market vs. protocol redemption NAV:** While `BNSOL/SOL` tracks daily accrued yield with $+0.02\text{ bps/day}$ daily mean error and reverts with a $0.85$-hour half-life, Binance Spot does not expose the raw smart-contract redemption exchange rate per block; extreme dislocations such as `2025-10-10 21:00 UTC` (`0.1286` low) reflect CEX orderbook liquidity stress rather than protocol slashing.
+2. **Perpetual funding clamps and regimes:** Centralised perpetual funding rates exhibit discrete 8-hour jumps and only sit inside the frictionless Du–Tepper–Verdelhan band on $32.3\%$ of days (`2025–2026`), whereas four cycles of dated quarterly `COIN-M` futures sit inside the band on $88.8\%$–$98.9\%$ of days with $R^2 = 0.4989$.
+3. **Expired pre-2026 quarterly delivery contracts:** Binance `dapi` retains active and recent quarterly histories back to `SOLUSD_260626` (`Dec 2025`), precluding direct quarterly basis series for `2024–2025`; perpetual funding over the full `1,000`-day `2024–2026` panel bridges that gap.
 
 ### 5.2 Conclusion
-Viewing Solana derivatives through the lens of **staking-adjusted Covered Interest Rate Parity** resolves the apparent mystery of negative/compressed CEX SOL perpetual funding. Over 501–663 days, unstaked CIP fails by $-3.97\%$ p.a. ($p = 1.52 \times 10^{-9}$), while `JitoSOL` staking-plus-MEV yields ($5.64\%$–$6.07\%$ p.a.) shift equilibrium carry downward and explain why both perpetuals ($\beta_{\text{USDC}} = +1.058$) and dated quarterly futures (`SOLUSD_270326`: $\beta_{\text{USDC}} = +0.972$, $R^2 = 0.412$; `SOLUSD_261225`: $\beta_{\text{Jito}} = -1.856$, $p = 0.021$) price net staking carry rather than raw USD rates. Meanwhile, on-chain `Save USDC` lending has compressed to parity with 3-month US T-bills (`-0.05%` gap), and `BNSOL/SOL` exhibits tight long-run peg efficiency punctuated by sharp, 72-hour-reverting liquidity discounts (`-228.5 bps` on October 10, 2025).
+Viewing Solana derivatives through **staking-adjusted Covered Interest Rate Parity** across `1,000` daily observations, `615` contract-days across four quarterly cycles, and `15,913` hourly spot bars resolves the puzzle of compressed/negative SOL futures carry. While unstaked CIP held during 2024 (`-0.62%` gap, $p = 0.24$), LST collateral adoption in `2025–2026` pushed unstaked perp funding `3.60%–3.97%` p.a. below USD benchmarks ($p < 2 \times 10^{-11}$). Pooling all four 2026 quarterly futures cycles confirms textbook $(+0.9799, -1.0677)$ pass-through from USD and `JitoSOL` rates ($R^2 = 0.4989$), placing $88.8\%$–$98.9\%$ of observations inside Du–Tepper–Verdelhan (2018) arbitrage bounds. Practically, staked `JitoSOL` cash-and-carry earns $+5.73\%$–$+7.15\%$ net CAGR (`+3.29` to `+5.45` Excess Sharpe) where unstaked carry loses money against US T-bills (`-5.28` to `-33.53` Excess Sharpe), while `1h` `BNSOL/SOL` cascade dislocations revert with a `0.85`-hour half-life.
 
 ---
 
@@ -167,12 +191,12 @@ Viewing Solana derivatives through the lens of **staking-adjusted Covered Intere
 
 ## Appendix: Replication Package
 
-All data, tests, figures, and scripts are publicly archived at `https://github.com/jlam000/solana-staking-cip` and execute deterministically via `python run_all.py` and `pytest`:
+All data, tests, figures, and scripts are archived in the public replication repository `solana-staking-cip` and execute deterministically via `python run_all.py` and `pytest`:
 
 1. `scripts/01_discover_yields.py` & `scripts/01b_probe_history.py` — Probes Solana RPC, Jito, Marinade, DeFiLlama Yields, Binance COIN-M dated futures, and Yahoo `^IRX`.
-2. `scripts/02_fetch_all_data.py` — Fetches up to 1,665 days of DeFiLlama yields, 501–667 days of Binance/Bybit perp funding, dated quarterly SOL futures, `BNSOLSOL`/`SOLUSDT` spot, and `^IRX`.
-3. `scripts/03_build_panel.py` — Constructs the normalised daily panel `data/processed/solana_cip_daily_panel.csv` in `% p.a.` units.
-4. `scripts/04_econometrics.py` — Executes pre-registered H1–H4 tests with Newey-West HAC and HC3 standard errors.
-5. `scripts/05_make_figures.py` — Generates `figures/fig1_h1_cip_wedge.png` through `figures/fig4_h4_bnsol_peg.png`.
-6. `scripts/06_export_paper.py` — Exports `paper/PAPER.docx` and `paper/PAPER.pdf`.
-7. `tests/test_cip_invariants.py` — Automated `pytest` suite verifying annualisation, CIP identities, and October 10 cascade records.
+2. `scripts/02_fetch_all_data.py` & `scripts/07_fetch_extended_cip.py` — Fetches up to 1,665 days of DeFiLlama yields + TVL, `3,075` paginated 8-hour Binance funding bars (`2024-03` to `2026-12`), 4 dated quarterly SOL futures (`Jun26–Mar27`), `15,913` hourly `BNSOLSOL` and `SOLUSDT` bars, and 5-year `^IRX`.
+3. `scripts/03_build_panel.py` & `scripts/04_econometrics.py` — Constructs `data/processed/solana_cip_daily_panel.csv` (`1,000` days) and runs baseline H1–H4 tests with Newey-West HAC and HC3 standard errors.
+4. `scripts/08_deepen_journal_analysis.py` — Builds the `1,000`-day extended regime table, stacked `615`-day 4-cycle quarterly panel with Du–Tepper–Verdelhan bands and LST TVL flow tests, `15,913`-hour cascade AR(1) / `Jupiter Lend` segmentation, and cash-and-carry strategy backtest.
+5. `scripts/05_make_figures.py` — Generates `figures/fig1_h1_cip_wedge.png` through `figures/fig5_deepened_dtv_cascade_carry.png`.
+6. `scripts/06_export_paper.py` — Exports `paper/PAPER.docx` and `paper/PAPER.pdf` (canonical typeset LaTeX PDF compiled via `paper/arxiv/main.tex`).
+7. `tests/test_cip_invariants.py` — Automated `pytest` suite verifying annualisation, CIP identities, Oct 10 cascade records, 4-cycle quarterly pass-through, DTV bands, 1h half-life, and carry Sharpe bounds.
